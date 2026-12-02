@@ -1,58 +1,29 @@
-# UE11-1-AnDonneesMassives — Examen Python (JupyterLite)
+# UE11-1-AnDonneesMassives — Site TEST (annales, cours, TP)
 
-Dépôt : [`drbecavin/Exam-M1-UE11`](https://github.com/drbecavin/Exam-M1-UE11)
+Dépôt : [`drbecavin/Exam-M1-UE11`](https://github.com/drbecavin/Exam-M1-UE11) · Site : https://drbecavin.github.io/Exam-M1-UE11/lab/index.html
 
-Site JupyterLite : Python s'exécute dans le navigateur, sans serveur.
-Bibliothèques : numpy, pandas, matplotlib et biopython (préchargées), seaborn (embarqué dans le site et préchargé lui aussi, sans accès à PyPI).
+Site **public, ouvert toute l'année** : annales, cours et TP. L'examen est dans un **dépôt séparé** (dossier `UE11-1-AnDonneesMassives-exam`), pour que les étudiant·e·s qui travaillent dans Chrome n'aient, le jour J, ni cache ni vieux notebooks venus de ce site.
 
-**Adresse une fois publié :** `https://drbecavin.github.io/Exam-M1-UE11/lab/index.html`
+Bibliothèques : numpy, pandas, matplotlib, biopython et seaborn (préchargées ; seaborn est embarqué dans le site).
 
 ## Contenu
 
 ```
-content/past_exam/            → annales (publiques)
-examen_cache/                 → sujet d'examen, non versionné jusqu'au jour J
-publier_examen.sh / retirer_examen.sh
+content/                      → tout ce qui est publié (annales, Cours/, TP/, données)
 jupyter-lite.json             → préchargement des bibliothèques
 jupyter_lite_config.json      → seaborn embarqué dans le site (absent de Pyodide)
-requirements.txt              → dépendances du build
-.github/workflows/deploy.yml  → build et déploiement automatiques sur GitHub Pages
+requirements.txt, .github/workflows/deploy.yml → build et déploiement GitHub Pages
 ```
 
-⚠️ Ne mettez **jamais** de corrigé dans ce dépôt : il est public, historique Git compris.
+⚠️ Tout ce qui est dans `content/` est **public**, corrigés et données compris.
 
-## Mise en ligne
+## Mettre à jour
 
-1. Dépôt GitHub : `git@github.com:drbecavin/Exam-M1-UE11.git`
-2. Depuis ce dossier :
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "Examen UE11-1-AnDonneesMassives"
-   git remote add origin git@github.com:drbecavin/Exam-M1-UE11.git
-   git push -u origin main
-   ```
-3. Sur GitHub : **Settings → Pages → Build and deployment → Source : GitHub Actions**. Relancez ensuite le workflow si besoin (onglet *Actions → Run workflow*). Le build prend environ 2 minutes.
+```bash
+git add -A && git commit -m "Mise à jour" && git push
+```
 
-## Annales et examen
-
-| Version | Où | Visible sur le site |
-|---|---|---|
-| **Annales** | `content/past_exam/` | Oui, dès le `push` |
-| **Examen** | `examen_cache/` | Non : dossier ignoré par Git, jamais poussé |
-
-- **Avant l'examen** : préparez le sujet dans `examen_cache/` (notebook + données). Il ne quitte pas votre ordinateur (hormis la synchro Nextcloud).
-- **Le jour de l'examen**, juste avant l'épreuve : `./publier_examen.sh`. Le script copie `examen_cache/` vers `content/examen/`, puis fait le commit et le push. Le site est à jour en environ 2 minutes.
-- **Après l'examen** : `./retirer_examen.sh` retire le sujet du site. Il reste toutefois dans l'historique Git.
-
-⚠️ Les annales sont publiques : elles doivent être **différentes** du sujet d'examen.
-
-## Le jour de l'examen
-
-- Publiez le sujet au dernier moment avec `./publier_examen.sh` (voir ci-dessus).
-- Testez sur un poste de la salle, sans navigation privée. Python et les bibliothèques sont téléchargés depuis le CDN jsDelivr : le réseau de la salle doit y donner accès.
-- Chaque étudiant·e a sa propre copie, enregistrée dans son navigateur. Rien ne vous revient automatiquement : en fin d'épreuve, *File → Download* puis dépôt du fichier `.ipynb` sur Moodle.
-- Si vous corrigez l'énoncé pendant l'épreuve, les copies déjà enregistrées ne seront pas mises à jour : annoncez la correction à l'oral.
+Après une modification de la configuration, un navigateur qui a déjà ouvert le site peut garder l'ancienne version : il faut supprimer les données du site (ou *Help → Clear Browser Data*, après avoir téléchargé ses notebooks).
 
 ## Tester en local
 
