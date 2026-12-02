@@ -1,11 +1,11 @@
 # UE11-1-AnDonneesMassives — Examen Python (JupyterLite)
 
-Dépôt : [`drbecavin/Exam-M2-UE11`](https://github.com/drbecavin/Exam-M2-UE11)
+Dépôt : [`drbecavin/Exam-M1-UE11`](https://github.com/drbecavin/Exam-M1-UE11)
 
 Site JupyterLite : Python s'exécute dans le navigateur, sans serveur.
 Bibliothèques : numpy, pandas, matplotlib et biopython (préchargées), seaborn (embarqué dans le site, installé par `%pip install seaborn`, sans accès à PyPI).
 
-**Adresse une fois publié :** `https://drbecavin.github.io/Exam-M2-UE11/lab/index.html`
+**Adresse une fois publié :** `https://drbecavin.github.io/Exam-M1-UE11/lab/index.html`
 
 ## Contenu
 
@@ -23,13 +23,13 @@ requirements.txt              → dépendances du build
 
 ## Mise en ligne
 
-1. Dépôt GitHub : `git@github.com:drbecavin/Exam-M2-UE11.git`
+1. Dépôt GitHub : `git@github.com:drbecavin/Exam-M1-UE11.git`
 2. Depuis ce dossier :
    ```bash
    git init -b main
    git add .
    git commit -m "Examen UE11-1-AnDonneesMassives"
-   git remote add origin git@github.com:drbecavin/Exam-M2-UE11.git
+   git remote add origin git@github.com:drbecavin/Exam-M1-UE11.git
    git push -u origin main
    ```
 3. Sur GitHub : **Settings → Pages → Build and deployment → Source : GitHub Actions**. Relancez ensuite le workflow si besoin (onglet *Actions → Run workflow*). Le build prend environ 2 minutes.
