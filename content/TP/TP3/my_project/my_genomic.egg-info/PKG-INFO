@@ -1,0 +1,5 @@
+Metadata-Version: 2.1
+Name: my-genomic
+Version: 0.0.1
+Summary: Un module pour lire les fichiers fasta
+Author: christophe becavin
